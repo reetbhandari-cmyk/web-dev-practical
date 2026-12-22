@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      padding-top: 3rem;
+    }
+    .calculator {
+      background: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      width: 340px;
+    }
+    .inputs input {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 0.75rem;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+    button {
+      padding: 0.65rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Simple Calculator</h1>
+
+    <div class="inputs">
+      <input type="number" id="num1" placeholder="Enter first number" step="any">
+      <input type="number" id="num2" placeholder="Enter second number" step="any">
+    </div>
+
+    <div class="buttons">
+      <button type="button" id="btn-add">Add (+)</button>
+      <button type="button" id="btn-sub">Subtract (-)</button>
+      <button type="button" id="btn-mul">Multiply (×)</button>
+      <button type="button" id="btn-div">Divide (÷)</button>
+    </div>
+
+    <p id="result">Result: —</p>
+  </div>
+
+  <script>
+    // Separate arithmetic helper functions
+    function addNumbers(a, b) {
+      return a + b;
+    }
+
+    function subtractNumbers(a, b) {
+      return a - b;
+    }
+
+    function multiplyNumbers(a, b) {
+      return a * b;
+    }
+
+    function divideNumbers(a, b) {
+      // Prevent division by zero
+      if (b === 0) {
+        return null;
+      }
+      return a / b;
+    }
+
+    // Read and validate both numeric inputs
+    function getInputs() {
+      const num1Raw = document.getElementById("num1").value;
+      const num2Raw = document.getElementById("num2").value;
+
+      if (num1Raw === "" || num2Raw === "") {
+        return { error: "Please enter both numbers." };
+      }
+
+      const a = Number(num1Raw);
+      const b = Number(num2Raw);
+
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        return { error: "Invalid numeric input." };
+      }
+
+      return { a, b };
+    }
+
+    // Update the result element via DOM
+    function showResult(message, isError = false) {
+      const resultEl = document.getElementById("result");
+      resultEl.textContent = message;
+      resultEl.style.color = isError ? "#b91c1c" : "#111827";
+    }
+
+    // Event listeners for each operation button
+    document.getElementById("btn-add").addEventListener("click", () => {
+      const values = getInputs();
+      if (values.error) return showResult(values.error, true);
+      showResult(`Result: ${addNumbers(values.a, values.b)}`);
+    });
+
+    document.getElementById("btn-sub").addEventListener("click", () => {
+      const values = getInputs();
+      if (values.error) return showResult(values.error, true);
+      showResult(`Result: ${subtractNumbers(values.a, values.b)}`);
+    });
+
+    document.getElementById("btn-mul").addEventListener("click", () => {
+      const values = getInputs();
+      if (values.error) return showResult(values.error, true);
+      showResult(`Result: ${multiplyNumbers(values.a, values.b)}`);
+    });
+
+    document.getElementById("btn-div").addEventListener("click", () => {
+      const values = getInputs();
+      if (values.error) return showResult(values.error, true);
+
+      const quotient = divideNumbers(values.a, values.b);
+      if (quotient === null) {
+        return showResult("Error: Cannot divide by zero.", true);
+      }
+      showResult(`Result: ${quotient}`);
+    });
+  </script>
+</body>
+</html>
