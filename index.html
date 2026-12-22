@@ -3,49 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Jaipur - Travel Information</title>
+  <title>TechFest Registration - College Event</title>
 </head>
 <body>
-  <!-- Purpose of this webpage: Provide basic travel information, highlights, and key spots to visit in Jaipur. -->
-
+  <!-- Online Event Registration Form with HTML5 validation -->
   <header>
-    <h1>Jaipur — The Pink City</h1>
-    <p><em>Royal heritage, vibrant bazaars, and timeless architecture</em></p>
+    <h1>Annual TechFest 2026 — Registration</h1>
+    <p>
+      Join our campus-wide technical event featuring coding sprints, robotics demos,
+      and student project showcases.
+    </p>
   </header>
 
-  <hr>
-
   <main>
-    <section>
-      <h2>About the Destination</h2>
-      <p>
-        Jaipur, the capital of Rajasthan, is famous for its <strong>terracotta-hued buildings</strong>,
-        grand forts, and rich cultural traditions. Founded in 1727, it forms a key part of India's
-        Golden Triangle travel circuit.
-      </p>
-      <p>
-        Visitors can explore centuries-old observatories, shop for <mark>block-printed textiles</mark>
-        and gemstones, and enjoy traditional Rajasthani cuisine.<br>
-        Best time to visit: <strong>October to March</strong>.
-      </p>
-    </section>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Participant Details</legend>
 
-    <hr>
+        <div>
+          <label for="full-name">Full Name:</label><br>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+        <br>
 
-    <section>
-      <h3>Top Three Places to Visit</h3>
-      <ul>
-        <li><strong>Amber Fort:</strong> Hilltop fort known for artistic Hindu style elements and courtyard views.</li>
-        <li><strong>Hawa Mahal:</strong> Iconic honeycomb facade built for royal ladies to observe street life.</li>
-        <li><strong>City Palace:</strong> Historic royal complex housing museums, courtyards, and ornate gates.</li>
-      </ul>
-    </section>
+        <div>
+          <label for="email">Email Address:</label><br>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="student@example.edu"
+            required
+          >
+        </div>
+        <br>
+
+        <div>
+          <label for="phone">Phone Number:</label><br>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            pattern="[0-9]{10}"
+            placeholder="10-digit mobile number"
+            required
+          >
+        </div>
+        <br>
+
+        <div>
+          <label for="dob">Date of Birth:</label><br>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            required
+          >
+        </div>
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend>Event Category</legend>
+
+        <p>Select one track:</p>
+        <input type="radio" id="cat-hackathon" name="category" value="hackathon" required>
+        <label for="cat-hackathon">Hackathon</label><br>
+
+        <input type="radio" id="cat-uiux" name="category" value="uiux">
+        <label for="cat-uiux">UI/UX Challenge</label><br>
+
+        <input type="radio" id="cat-quiz" name="category" value="quiz">
+        <label for="cat-quiz">Tech Quiz</label>
+      </fieldset>
+
+      <br>
+
+      <div>
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I accept the event rules, code of conduct, and terms &amp; conditions.</label>
+      </div>
+
+      <br>
+
+      <button type="submit">Submit Registration</button>
+      <button type="reset">Reset Form</button>
+    </form>
   </main>
-
-  <hr>
-
-  <footer>
-    <p><small>Practical 1 | HTML Fundamentals Assignment</small></p>
-  </footer>
 </body>
 </html>
+
