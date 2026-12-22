@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest Registration - College Event</title>
+</head>
+<body>
+  <!-- Online Event Registration Form with HTML5 validation -->
+  <header>
+    <h1>Annual TechFest 2026 — Registration</h1>
+    <p>
+      Join our campus-wide technical event featuring coding sprints, robotics demos,
+      and student project showcases.
+    </p>
+  </header>
+
+  <main>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Participant Details</legend>
+
+        <div>
+          <label for="full-name">Full Name:</label><br>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+        <br>
+
+        <div>
+          <label for="email">Email Address:</label><br>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="student@example.edu"
+            required
+          >
+        </div>
+        <br>
+
+        <div>
+          <label for="phone">Phone Number:</label><br>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            pattern="[0-9]{10}"
+            placeholder="10-digit mobile number"
+            required
+          >
+        </div>
+        <br>
+
+        <div>
+          <label for="dob">Date of Birth:</label><br>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            required
+          >
+        </div>
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend>Event Category</legend>
+
+        <p>Select one track:</p>
+        <input type="radio" id="cat-hackathon" name="category" value="hackathon" required>
+        <label for="cat-hackathon">Hackathon</label><br>
+
+        <input type="radio" id="cat-uiux" name="category" value="uiux">
+        <label for="cat-uiux">UI/UX Challenge</label><br>
+
+        <input type="radio" id="cat-quiz" name="category" value="quiz">
+        <label for="cat-quiz">Tech Quiz</label>
+      </fieldset>
+
+      <br>
+
+      <div>
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I accept the event rules, code of conduct, and terms &amp; conditions.</label>
+      </div>
+
+      <br>
+
+      <button type="submit">Submit Registration</button>
+      <button type="reset">Reset Form</button>
+    </form>
+  </main>
+</body>
+</html>
+
